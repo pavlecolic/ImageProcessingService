@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-etf
+  labels:
+    app: nginx-etf-deploy
+spec:
+  selector:
+    matchLabels:
+      app: nginx-etf-pod
+  template:
+    metadata:
+      labels:
+        app: nginx-etf-pod
+    spec:
+      containers:
+      - name: nginx-etf-cont
+        image: nginx:latest
+        ports:
+        - containerPort: 80

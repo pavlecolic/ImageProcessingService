@@ -1,0 +1,21 @@
+name: pisio
+channels:
+  - defaults
+  - pytorch
+  - conda-forge
+  
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - matplotlib
+  - pillow
+  - pip
+  - scikit-learn
+  - jupyter
+  - pytorch
+  - torchvision
+  - pika
+  - flask
+
+# conda env create -f environment.yml 

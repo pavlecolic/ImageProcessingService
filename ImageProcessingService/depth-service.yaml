@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-processing-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: image-processor
+  template:
+    metadata:
+      labels:
+        app: image-processor
+    spec:
+      containers:
+      - name: processor
+        image: 192.168.246.129:32000/image-processor:latest
+        ports:
+        - containerPort: 5000
+---
+# apiVersion: v1
+# kind: Service
+# metadata:
+#   name: image-processor-svc
+# spec:
+#   selector:
+#     app: image-processor
+#   ports:
+#   - port: 80
+#     targetPort: 5000

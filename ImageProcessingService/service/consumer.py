@@ -1,0 +1,81 @@
+from kafka import KafkaConsumer
+import base64
+import cv2
+import numpy as np
+import os
+from PIL import Image
+import torchvision.utils as vutils
+import json
+
+from service.processor import model, process_image
+
+# consumer = KafkaConsumer(
+#     'image-topic',
+#     bootstrap_servers='localhost:9092',
+#     auto_offset_reset='earliest',
+#     enable_auto_commit=True,
+#     group_id='depth-group',
+#     #value_deserializer=lambda x: x.decode('utf-8')
+#     value_deserializer=lambda x: x
+# )
+
+# consumer = KafkaConsumer(
+#     'image-topic',
+#     bootstrap_servers='localhost:9092',
+#     value_deserializer=lambda v: v 
+# )
+
+consumer = KafkaConsumer(
+    'image_topic',
+    bootstrap_servers='kafka:9092',
+    auto_offset_reset='earliest',
+    group_id='image_processor',
+    value_deserializer=lambda x: json.loads(x.decode('utf-8'))
+)
+import logging
+import os
+
+os.makedirs("logs", exist_ok=True)
+logging.basicConfig(
+    filename='logs/app.log',
+    level=logging.INFO,
+    format='%(asctime)s [%(levelname)s] %(message)s',
+    force=True
+)
+
+logging.info("Application started")
+
+
+def decode_and_save_image(image, file_id):
+    save_path = f'depth-images/{file_id}_depth.png'
+    depth_map = process_image(image)
+    cv2.imwrite(save_path, depth_map)
+    logging.info(f"[✔] Saved image to {save_path}")
+    print("SAVING")
+    return save_path
+
+import io
+def consume_images():
+    print("CONSUMER IS RUNNING")
+
+    for message in consumer:
+        # print("[ℹ] Received image from Kafka.")
+        # image_bytes = message.value
+        # #print(image_bytes)
+        # image = Image.open(io.BytesIO(image_bytes))
+        # save_path = decode_and_save_image(image)
+        # print("RUNNING SAVE MODEL ")
+        print("CONSUMING")
+
+        data = message.value
+        image_path = data['path']
+        file_id = data['id']
+        filename = data['filename']
+        
+        image = cv2.imread(image_path)
+
+        if image is None:
+            logging.info(f'Could not read image: {image_path}')
+        image = Image.open(image_path)
+        save_path = decode_and_save_image(image, file_id)
+        logging.info(f"SAVING IMAGE {save_path}")

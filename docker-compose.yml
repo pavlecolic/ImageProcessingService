@@ -1,0 +1,27 @@
+# TODO: kasnije pomjeriti u drugi folder
+
+version: '3.8'
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  image-processing-service:
+    build: ./image-processing-service
+    ports:
+      - "5000:5000"
+
+  upload-service:
+    build: ./upload-service
+    ports:
+      - "8080:8080"
+
+  nginx:
+    build: ./nginx
+    ports:
+      - "80:80"
+    depends_on:
+      - image-processing-service
+      - upload-service

@@ -1,0 +1,11 @@
+numpy
+pandas
+matplotlib
+pillow
+pip
+scikit-learn
+jupyter
+torch
+torchvision
+pika
+flask
