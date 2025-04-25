@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: image-processor
+  namespace: image-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: image-processor
+  template:
+    metadata:
+      labels:
+        app: image-processor
+    spec:
+      containers:
+      - name: processor
+        image: localhost:32000/image-processor-img:latest
+        env:
+        - name: KAFKA_BOOTSTRAP_SERVERS
+          value: "kafka.image-app.svc.cluster.local:9092"
+        - name: KAFKA_TOPIC
+          value: "image-uploads"
+        - name: KAFKA_GROUP_ID
+          value: "image-processor-group"
+        volumeMounts:
+        - mountPath: /app/uploads
+          name: shared-volume
+      volumes:
+      - name: shared-volume
+        persistentVolumeClaim:
+          claimName: shared-pvc

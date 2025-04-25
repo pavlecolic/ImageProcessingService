@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: jwt-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/auth-url: "https://your-auth-service/validate"  r
+    nginx.ingress.kubernetes.io/auth-response-headers: "X-User-Email, X-User-ID"
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /api/upload
+        pathType: Prefix
+        backend:
+          service:
+            name: upload-service
+            port:
+              number: 8080
+      - path: /api/processed
+        pathType: Prefix
+        backend:
+          service:
+            name: processing-service
+            port:
+              number: 5000

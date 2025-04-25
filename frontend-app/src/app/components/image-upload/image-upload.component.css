@@ -1,0 +1,56 @@
+.upload-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+mat-card {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+mat-card-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+mat-card-subtitle {
+  font-size: 16px;
+  color: #757575;
+}
+
+.preview-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.preview-image:hover {
+  transform: scale(1.03);
+}
+
+.download-section {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+button[mat-raised-button] mat-icon {
+  margin-right: 8px;
+}
+
+@media (max-width: 768px) {
+  .download-section,
+  mat-card-actions {
+    justify-content: center;
+  }
+}

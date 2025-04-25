@@ -11,7 +11,7 @@ from service.model import PTModel
 DEPTH_MODEL_PATH = "service/models/depth_model.pth.tar"
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
+model = None
 
 def _is_pil_image(image):
     return isinstance(image, Image.Image)
@@ -19,16 +19,17 @@ def _is_pil_image(image):
 def _is_numpy_image(image):
     return isinstance(image, np.ndarray) and (image.ndim in {2,3})
 
+ 
 def load_model():
-    checkpoint = torch.load(DEPTH_MODEL_PATH, map_location=device)
-    state_dict = checkpoint["model_state_dict"]
-    new_state_dict = {key.replace("module.", ""): value for key, value in state_dict.items()}
-    model =  PTModel()
-    model.load_state_dict(new_state_dict, strict=False)
-    model.eval()
-    return model
+    global model
+    if model is None:
+        checkpoint = torch.load(DEPTH_MODEL_PATH, map_location=device)
+        state_dict = checkpoint["model_state_dict"]
+        new_state_dict = {key.replace("module.", ""): value for key, value in state_dict.items()}
+        model =  PTModel()
+        model.load_state_dict(new_state_dict, strict=False)
+        model.eval()
 
-model = load_model()
 
 def apply_colormap(image):
     if len(image.shape) == 3:

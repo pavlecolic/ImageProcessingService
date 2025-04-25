@@ -1,0 +1,52 @@
+<div class="upload-container" fxLayout="column" fxLayoutGap="20px">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>RGB to Depth Map Converter</mat-card-title>
+      <mat-card-subtitle>Upload an RGB image to generate its depth map</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div fxLayout="column" fxLayoutGap="20px">
+        <div>
+          <input type="file" accept="image/*" (change)="onFileSelected($event)" #fileInput style="display: none;">
+          <button mat-raised-button color="primary" (click)="fileInput.click()">
+            <mat-icon>upload</mat-icon> Select Image
+          </button>
+          <span *ngIf="selectedFile" style="margin-left: 10px;">{{ selectedFile.name }}</span>
+        </div>
+
+        <div *ngIf="previewUrl" fxLayout="row" fxLayoutGap="20px" fxLayout.lt-sm="column">
+          <div fxFlex="50">
+            <h3>Original Image</h3>
+            <img [src]="previewUrl" class="preview-image" alt="Original image preview">
+          </div>
+          <div fxFlex="50" *ngIf="depthMapUrl">
+            <h3>Depth Map</h3>
+            <img [src]="depthMapUrl" class="preview-image" alt="Depth map preview">
+          </div>
+        </div>
+
+        <div *ngIf="uploadProgress !== null && !processingComplete">
+          <mat-progress-bar mode="determinate" [value]="uploadProgress"></mat-progress-bar>
+          <div>Upload Progress: {{ uploadProgress }}%</div>
+        </div>
+
+        <div *ngIf="processingComplete && depthMapUrl" class="download-section">
+          <button mat-raised-button color="accent" (click)="downloadDepthMap()">
+            <mat-icon>download</mat-icon> Download Depth Map
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="uploadImage()" [disabled]="!selectedFile || processingComplete">
+        <mat-icon>cloud_upload</mat-icon> Upload & Process
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="medium" color="#fff" type="ball-spin" [fullScreen]="true">
+  <p style="color: white">Processing your image...</p>
+</ngx-spinner>

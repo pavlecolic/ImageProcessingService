@@ -1,0 +1,13 @@
+# k8s/upload-service/service.yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: image-processing-svc
+  namespace: image-app
+spec:
+  selector:
+    app: image-processor
+  ports:
+    - port: 8080
+      targetPort: 8080
+  type: LoadBalancer

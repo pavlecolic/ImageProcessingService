@@ -1,0 +1,13 @@
+# volume 1:1 volume claim (samo jedan claim moze pristupiti jednom volume-u u jednom trenutku)
+# volume koji zadovoljava nase potrebe (memorija...)
+apiVersion: v1
+kind: PersistentVolumeClaim # hocu da pronadjem taj volume i iskoristim ga za moje potrebe
+metadata:
+  name: shared-pvc
+    namespace: image-app
+  spec:
+    accessModes:
+      - ReadWriteMany
+    resources:
+      requests:
+        storage: 1Gi

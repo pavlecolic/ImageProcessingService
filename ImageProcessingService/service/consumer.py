@@ -24,14 +24,26 @@ from service.processor import model, process_image
 #     bootstrap_servers='localhost:9092',
 #     value_deserializer=lambda v: v 
 # )
+KAFKA_SERVER = os.getenv('KAFKA_BOOTSTRAP_SERVERS', 'kafka:9092')
+TOPIC = os.getenv('KAFKA_TOPIC', 'image-uploads')
+GROUP_ID = os.getenv('KAFKA_GROUP_ID', 'image-processor-group')
+
+# consumer = KafkaConsumer(
+#     'image_topic',
+#     bootstrap_servers='kafka:9092',
+#     auto_offset_reset='earliest',
+#     group_id='image_processor',
+#     value_deserializer=lambda x: json.loads(x.decode('utf-8'))
+# )
 
 consumer = KafkaConsumer(
-    'image_topic',
-    bootstrap_servers='kafka:9092',
-    auto_offset_reset='earliest',
-    group_id='image_processor',
-    value_deserializer=lambda x: json.loads(x.decode('utf-8'))
+        TOPIC,
+        bootstrap_servers=KAFKA_SERVER,
+        group_id=GROUP_ID,
+        auto_offset_reset='earliest',
+        value_deserializer=lambda x: json.loads(x.decode('utf-8'))
 )
+
 import logging
 import os
 

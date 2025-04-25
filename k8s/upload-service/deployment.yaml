@@ -1,0 +1,31 @@
+# k8s/upload-service/deployment.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: upload-service
+  namespace: image-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: upload-service
+  template:
+    metadata:
+      labels:
+        app: upload-service
+    spec:
+      containers:
+        - name: upload
+          image: localhost:32000/upload-service-img:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_KAFKA_BOOTSTRAP_SERVERS
+              value: kafka:9092
+          volumeMounts:
+            - mountPath: /app/uploads
+              name: shared-volume
+      volumes:
+        - name: shared-volume
+          persistentVolumeClaim:
+            claimName: shared-pvc
