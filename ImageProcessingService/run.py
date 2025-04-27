@@ -1,7 +1,6 @@
-from flask import Flask
+from flask import Flask, request
 from threading import Thread
 from service.consumer import consume_images
-from service.processor import load_model
 
 
 app = Flask(__name__)
@@ -10,10 +9,6 @@ app = Flask(__name__)
 def home():
     return "Depth Service is running."
 
-
-@app.before_first_request
-def startup():
-    load_model()
 
 if __name__ == '__main__':
     Thread(target=consume_images, daemon=True).start()

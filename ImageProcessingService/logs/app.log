@@ -39,3 +39,197 @@
 2025-04-21 22:29:01,590 [INFO] Updated partition assignment: []
 2025-04-21 22:29:01,592 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
 2025-04-21 22:29:01,593 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 21:14:57,611 [INFO] Application started
+2025-04-25 21:17:21,439 [INFO] Application started
+2025-04-25 21:18:28,985 [INFO] Application started
+2025-04-25 21:18:29,041 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-04-25 21:18:29,041 [INFO] [33mPress CTRL+C to quit[0m
+2025-04-25 21:18:29,044 [INFO]  * Restarting with stat
+2025-04-25 21:18:34,002 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 21:18:34,003 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 21:18:34,003 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 21:18:38,765 [INFO] Application started
+2025-04-25 21:18:38,776 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 21:18:38,777 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 21:18:38,778 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 21:18:38,795 [WARNING]  * Debugger is active!
+2025-04-25 21:18:38,833 [INFO]  * Debugger PIN: 216-866-038
+2025-04-25 21:18:39,280 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 21:18:39,280 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 21:18:39,280 [INFO] Starting new heartbeat thread
+2025-04-25 21:18:39,281 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 21:18:39,282 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 21:18:39,283 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 21:18:39,332 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 21:18:39,332 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 21:18:39,333 [INFO] Starting new heartbeat thread
+2025-04-25 21:18:39,333 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 21:18:39,334 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 21:18:39,335 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 21:18:39,391 [INFO] (Re-)joining group image_processor
+2025-04-25 21:18:39,453 [INFO] (Re-)joining group image_processor
+2025-04-25 21:18:45,538 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 21:18:45,715 [INFO] Successfully joined group image_processor with generation 1
+2025-04-25 21:18:45,716 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 21:18:45,716 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 21:18:45,716 [INFO] Updated partition assignment: []
+2025-04-25 21:18:45,716 [INFO] Setting newly assigned partitions set() for group image_processor
+2025-04-25 22:16:54,670 [INFO] Application started
+2025-04-25 22:16:59,233 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-04-25 22:16:59,235 [INFO] [33mPress CTRL+C to quit[0m
+2025-04-25 22:16:59,240 [INFO]  * Restarting with stat
+2025-04-25 22:17:05,051 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:17:05,054 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:17:05,056 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 22:17:09,488 [INFO] Application started
+2025-04-25 22:17:10,115 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 22:17:10,116 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 22:17:10,118 [INFO] Starting new heartbeat thread
+2025-04-25 22:17:10,134 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 22:17:10,137 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:17:10,139 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:17:10,258 [INFO] (Re-)joining group image_processor
+2025-04-25 22:17:53,287 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 22:18:07,811 [WARNING]  * Debugger is active!
+2025-04-25 22:18:08,018 [INFO]  * Debugger PIN: 216-866-038
+2025-04-25 22:18:08,516 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:18:08,518 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:18:08,519 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 22:18:13,717 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 22:18:13,931 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 22:18:13,936 [INFO] Starting new heartbeat thread
+2025-04-25 22:18:14,152 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 22:18:14,169 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:18:14,172 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:18:14,287 [INFO] (Re-)joining group image_processor
+2025-04-25 22:18:15,059 [INFO] Successfully joined group image_processor with generation 1
+2025-04-25 22:18:15,064 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 22:18:15,067 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:18:18,194 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 22:18:18,433 [INFO] Successfully joined group image_processor with generation 3
+2025-04-25 22:18:18,433 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 22:18:18,441 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:18:18,556 [WARNING] Heartbeat: local member_id was not recognized; this consumer needs to re-join
+2025-04-25 22:18:19,163 [ERROR] Offset commit failed: This is likely to cause duplicate message delivery
+Traceback (most recent call last):
+  File "D:\anaconda\envs\pisio\lib\site-packages\kafka\coordinator\consumer.py", line 554, in _maybe_auto_commit_offsets_sync
+    self.commit_offsets_sync(self._subscription.all_consumed_offsets(), timeout_ms=timeout_ms)
+  File "D:\anaconda\envs\pisio\lib\site-packages\kafka\coordinator\consumer.py", line 547, in commit_offsets_sync
+    raise future.exception # pylint: disable-msg=raising-bad-type
+kafka.errors.CommitFailedError: CommitFailedError: Commit cannot be completed since the group has already
+            rebalanced and assigned the partitions to another member.
+            This means that the time between subsequent calls to poll()
+            was longer than the configured max_poll_interval_ms, which
+            typically implies that the poll loop is spending too much
+            time message processing. You can address this either by
+            increasing the rebalance timeout with max_poll_interval_ms,
+            or by reducing the maximum size of batches returned in poll()
+            with max_poll_records.
+            
+2025-04-25 22:18:19,245 [INFO] Revoking previously assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:18:19,245 [INFO] (Re-)joining group image_processor
+2025-04-25 22:18:23,826 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 22:18:33,331 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 22:18:33,483 [INFO] Revoking previously assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:18:33,494 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 22:18:33,494 [INFO] (Re-)joining group image_processor
+2025-04-25 22:18:33,593 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 22:18:33,824 [INFO] Successfully joined group image_processor with generation 4
+2025-04-25 22:18:33,824 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 22:18:33,845 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:18:33,845 [INFO] Updated partition assignment: []
+2025-04-25 22:18:33,845 [INFO] Setting newly assigned partitions set() for group image_processor
+2025-04-25 22:55:54,470 [INFO] Application started
+2025-04-25 22:55:54,566 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-04-25 22:55:54,566 [INFO] [33mPress CTRL+C to quit[0m
+2025-04-25 22:55:54,569 [INFO]  * Restarting with stat
+2025-04-25 22:55:55,400 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:55:55,403 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:55:55,403 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 22:56:01,537 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 22:56:01,537 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 22:56:01,538 [INFO] Starting new heartbeat thread
+2025-04-25 22:56:01,539 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 22:56:01,541 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:56:01,543 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:56:01,652 [INFO] (Re-)joining group image_processor
+2025-04-25 22:56:04,791 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 22:56:04,966 [INFO] Successfully joined group image_processor with generation 1
+2025-04-25 22:56:04,967 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 22:56:04,967 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:56:12,169 [INFO] Application started
+2025-04-25 22:56:12,207 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:56:12,210 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:56:12,211 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 22:56:12,239 [WARNING]  * Debugger is active!
+2025-04-25 22:56:12,264 [INFO]  * Debugger PIN: 216-866-038
+2025-04-25 22:56:12,358 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 22:56:12,359 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 22:56:12,359 [INFO] Starting new heartbeat thread
+2025-04-25 22:56:12,361 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 22:56:12,363 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:56:12,364 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:56:12,473 [INFO] (Re-)joining group image_processor
+2025-04-25 22:56:13,988 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 22:56:13,995 [INFO] Revoking previously assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:56:13,995 [INFO] (Re-)joining group image_processor
+2025-04-25 22:56:14,004 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 22:56:14,012 [INFO] Successfully joined group image_processor with generation 2
+2025-04-25 22:56:14,012 [INFO] Successfully joined group image_processor with generation 2
+2025-04-25 22:56:14,012 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 22:56:14,012 [INFO] Setting newly assigned partitions set() for group image_processor
+2025-04-25 22:56:14,013 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:59:07,344 [INFO] Could not read image: uploads\2bd32f5c-ce9f-40a9-8d6a-11c8e7569886_00008_colors.png
+2025-04-25 22:59:30,361 [INFO]  * Detected change in 'D:\\PISIO\\Project\\ImageProcessingService\\service\\processor.py', reloading
+2025-04-25 22:59:41,691 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 22:59:41,729 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 22:59:41,731 [INFO] (Re-)joining group image_processor
+2025-04-25 22:59:41,862 [INFO] Elected group leader -- performing partition assignments using range
+2025-04-25 22:59:42,015 [INFO] Successfully joined group image_processor with generation 3
+2025-04-25 22:59:42,017 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
+2025-04-25 22:59:42,018 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-04-25 22:59:42,285 [INFO] Could not read image: uploads\2bd32f5c-ce9f-40a9-8d6a-11c8e7569886_00008_colors.png
+2025-04-25 22:59:43,824 [INFO]  * Restarting with stat
+2025-04-25 22:59:56,124 [INFO] Application started
+2025-04-25 22:59:56,139 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:59:56,141 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:59:56,142 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=bootstrap-0 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. 
+2025-04-25 22:59:56,163 [WARNING]  * Debugger is active!
+2025-04-25 22:59:56,204 [INFO]  * Debugger PIN: 216-866-038
+2025-04-25 22:59:56,275 [INFO] Group coordinator for image_processor is BrokerMetadata(nodeId='coordinator-1', host='localhost', port=9092, rack=None)
+2025-04-25 22:59:56,276 [INFO] Discovered coordinator coordinator-1 for group image_processor
+2025-04-25 22:59:56,276 [INFO] Starting new heartbeat thread
+2025-04-25 22:59:56,277 [INFO] Revoking previously assigned partitions set() for group image_processor
+2025-04-25 22:59:56,278 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2025-04-25 22:59:56,279 [INFO] <BrokerConnection client_id=kafka-python-2.1.5, node_id=coordinator-1 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2025-04-25 22:59:56,395 [INFO] (Re-)joining group image_processor
+2025-04-25 22:59:57,387 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:00,451 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:03,515 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:06,577 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:09,633 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:12,696 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:15,760 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:18,820 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:21,876 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:24,935 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:27,987 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:31,048 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:34,104 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:37,162 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:40,225 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:43,281 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:46,330 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:49,366 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:52,383 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:55,431 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:00:58,490 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:01:01,560 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:01:04,601 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:01:07,611 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:01:10,670 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:01:13,929 [WARNING] Heartbeat failed for group image_processor because it is rebalancing
+2025-04-25 23:01:17,045 [WARNING] Heartbeat failed for group image_processor because it is rebalancing

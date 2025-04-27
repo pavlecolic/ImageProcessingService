@@ -62,9 +62,22 @@ services:
     volumes:
       - shared-data:/app/uploads
       - logs:/app/logs
+      - depth-images:/app/depth-images
+
+  frontend:
+    build: ../frontend-app
+    depends_on:
+      - upload-service
+    networks:
+      - backend
+    ports:
+     - "4201:80"
+
+
 networks:
   backend:
 
 volumes:
   shared-data:
   logs:
+  depth-images:
