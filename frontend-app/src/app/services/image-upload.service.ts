@@ -7,7 +7,7 @@ import {Observable} from 'rxjs';
 })
 export class ImageUploadService {
 
-  private baseUrl = 'http://localhost:8080';
+  private baseUrl = 'http://upload-service:8080';
 
   constructor(private http: HttpClient) { }
 

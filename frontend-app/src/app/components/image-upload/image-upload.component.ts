@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {MatCardModule} from '@angular/material/card';
 import {CommonModule} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
@@ -9,6 +9,7 @@ import {MatProgressBarModule} from '@angular/material/progress-bar';
 import {FlexLayoutModule} from '@angular/flex-layout';
 import { MatIconModule } from '@angular/material/icon';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import {WebsocketService} from '../../services/websocket.service';
 
 @Component({
   selector: 'app-image-upload',
@@ -26,21 +27,33 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
   templateUrl: './image-upload.component.html',
   styleUrl: './image-upload.component.css'
 })
-export class ImageUploadComponent {
+export class ImageUploadComponent implements OnInit, OnDestroy {
   selectedFile: File | null = null;
   uploadProgress: number | null = null;
   previewUrl: string | ArrayBuffer | null = null;
   depthMapUrl: string | null = null;
   processingComplete = false;
   imageId: string | null = null;
+  processedImageUrl: string | null = null;
 
   constructor(
     private uploadService: ImageUploadService,
     private spinner: NgxSpinnerService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private websocketService: WebsocketService
   ) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.websocketService.connect();
+    this.websocketService.subscribeToImageNotifications((msg) => {
+      console.log('Image processed:', msg);
+      this.processedImageUrl = msg.imageUrl; // update frontend
+    });
+  }
+
+  ngOnDestroy() {
+    this.websocketService.disconnect();
+  }
 
   onFileSelected(event: any): void {
     this.selectedFile = event.target.files[0] as File;
@@ -71,7 +84,7 @@ export class ImageUploadComponent {
           this.uploadProgress = Math.round(100 * event.loaded / event.total);
         } else if (event.body) {
           this.imageId = event.body.imageId;
-          this.pollForDepthMap();
+          //this.pollForDepthMap();
         }
       },
       (error) => {

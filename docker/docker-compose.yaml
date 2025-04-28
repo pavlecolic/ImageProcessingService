@@ -1,4 +1,3 @@
-version: '3.8'
 
 services:
   zookeeper:
@@ -25,6 +24,7 @@ services:
     networks:
       - backend
 
+
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
   
@@ -37,6 +37,15 @@ services:
       - kafka
     networks:
       - backend
+
+  storage-service:
+    build: ../StorageService
+    ports:
+     - "9010:9010"
+    networks:
+      - backend
+    volumes:
+     - depth-images:/depth-images
 
   upload-service:
     build: ../UploadService
@@ -73,6 +82,13 @@ services:
     ports:
      - "4201:80"
 
+  notification-service:
+    build: ../NotificationService
+    networks:
+      - backend
+    ports:
+     - "9000:9000"
+     
 
 networks:
   backend:

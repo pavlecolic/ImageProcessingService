@@ -6,7 +6,7 @@ import os
 from PIL import Image
 import torchvision.utils as vutils
 import json
-
+from service.notify import send_notification_to_service
 from service.processor import model, process_image
 
 # consumer = KafkaConsumer(
@@ -59,10 +59,16 @@ logging.info("Application started")
 
 
 def decode_and_save_image(image, file_id):
-    save_path = f'depth-images/{file_id}_depth.png'
+    image_name = f'{file_id}_depth.png'
+    save_path = f'depth-images/{image_name}'
     depth_map = process_image(image)
     cv2.imwrite(save_path, depth_map)
     logging.info(f"[✔] Saved image to {save_path}")
+    send_notification_to_service(
+        title="Image Processed",
+        content="Your image has been successfully processed!",
+        image_url=f"http://storage-service/api/storage/{image_name}"
+    )
     print("SAVING")
     return save_path
 
