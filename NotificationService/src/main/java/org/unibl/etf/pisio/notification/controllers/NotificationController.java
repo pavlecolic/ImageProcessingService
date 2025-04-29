@@ -1,7 +1,9 @@
 package org.unibl.etf.pisio.notification.controllers;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.web.bind.annotation.*;
+import org.unibl.etf.pisio.notification.models.NotificationMessage;
 
 @RestController
 @RequestMapping("/api/notify")
@@ -14,13 +16,15 @@ public class NotificationController {
     }
 
     @PostMapping
-    public void sendNotification(@RequestBody NotificationMessage message) {
+    public ResponseEntity<String> sendNotification(@RequestBody NotificationMessage message) {
+        System.out.println("Testing, sending notification: " + message.title + " " + message.content  + " " + message.imageUrl);
         messagingTemplate.convertAndSend("/topic/notifications", message);
+        return ResponseEntity.ok("Notification sent: " + message);
     }
 
-    static class NotificationMessage {
-        public String title;
-        public String content;
-        public String imageUrl;
-    }
+//    static class NotificationMessage {
+//        public String title;
+//        public String content;
+//        public String imageUrl;
+//    }
 }

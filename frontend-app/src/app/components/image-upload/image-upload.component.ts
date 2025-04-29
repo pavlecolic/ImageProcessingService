@@ -36,6 +36,8 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
   imageId: string | null = null;
   processedImageUrl: string | null = null;
 
+  notification: any;
+
   constructor(
     private uploadService: ImageUploadService,
     private spinner: NgxSpinnerService,
@@ -44,10 +46,17 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    this.websocketService.connect();
-    this.websocketService.subscribeToImageNotifications((msg) => {
-      console.log('Image processed:', msg);
-      this.processedImageUrl = msg.imageUrl; // update frontend
+    // this.websocketService.connect();
+    // this.websocketService.subscribeToImageNotifications((msg) => {
+    //   console.log('Image processed:', msg);
+    //   this.processedImageUrl = msg.imageUrl; // update frontend
+    // });
+    this.websocketService.subscribe('/topic/notifications', (message) => {
+      this.notification = message;
+      console.log('New notification:', message);
+    });
+    this.websocketService.connectionStatus$.subscribe((isConnected) => {
+      console.log('WebSocket connected:', isConnected);
     });
   }
 

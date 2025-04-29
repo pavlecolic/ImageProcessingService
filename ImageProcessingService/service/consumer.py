@@ -67,7 +67,7 @@ def decode_and_save_image(image, file_id):
     send_notification_to_service(
         title="Image Processed",
         content="Your image has been successfully processed!",
-        image_url=f"http://storage-service/api/storage/{image_name}"
+        image_url=f"http://localhost:9010/api/storage/{image_name}"
     )
     print("SAVING")
     return save_path

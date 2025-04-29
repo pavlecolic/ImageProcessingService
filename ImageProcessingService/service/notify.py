@@ -1,4 +1,5 @@
-from flask import requests
+import requests
+import logging
 
 def send_notification_to_service(title, content, image_url=None):
     notification_payload = {
@@ -9,10 +10,12 @@ def send_notification_to_service(title, content, image_url=None):
 
     try:
         response = requests.post(
-            "http://notification-service:9000/api/notify",
+            "http://localhost:9000/api/notify",
             json=notification_payload
         )
         response.raise_for_status()
+        logging.info("Notification sent successfully")
         print("Notification sent successfully")
     except requests.exceptions.RequestException as e:
+        logging.info(f"Error sending notification: {e}")
         print(f"Error sending notification: {e}")
