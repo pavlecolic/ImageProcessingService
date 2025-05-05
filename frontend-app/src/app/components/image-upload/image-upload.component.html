@@ -20,9 +20,9 @@
             <h3>Original Image</h3>
             <img [src]="previewUrl" class="preview-image" alt="Original image preview">
           </div>
-          <div fxFlex="50" *ngIf="processedImageUrl">
+          <div fxFlex="50" *ngIf="depthMapUrl">
             <h3>Depth Map</h3>
-            <img [src]="processedImageUrl" class="preview-image" alt="Depth map preview">
+            <img [src]="depthMapUrl" class="preview-image" alt="Depth map preview">
           </div>
         </div>
 

@@ -11,10 +11,10 @@ export class ImageUploadService {
 
   constructor(private http: HttpClient) { }
 
-  uploadImage(file: File) : Observable<HttpEvent<any>> {
+  uploadImage(file: File, sessionId: string) : Observable<HttpEvent<any>> {
     const formData: FormData = new FormData();
     formData.append('image', file);
-
+    formData.append('sessionId', sessionId)
     const req = new HttpRequest('POST', `${this.baseUrl}/upload`, formData, {
       reportProgress: true,
       responseType: 'json'

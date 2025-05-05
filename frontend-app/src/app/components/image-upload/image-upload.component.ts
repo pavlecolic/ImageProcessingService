@@ -1,4 +1,4 @@
-import {Component, OnDestroy, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit, Renderer2} from '@angular/core';
 import {MatCardModule} from '@angular/material/card';
 import {CommonModule} from '@angular/common';
 import {MatButtonModule} from '@angular/material/button';
@@ -34,7 +34,8 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
   depthMapUrl: string | null = null;
   processingComplete = false;
   imageId: string | null = null;
-  processedImageUrl: string | null = null;
+
+  sessionId: string | null = null;
 
   notification: any;
 
@@ -42,7 +43,8 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
     private uploadService: ImageUploadService,
     private spinner: NgxSpinnerService,
     private toastr: ToastrService,
-    private websocketService: WebsocketService
+    private websocketService: WebsocketService,
+    private renderer: Renderer2
   ) { }
 
   ngOnInit(): void {
@@ -51,9 +53,16 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
     //   console.log('Image processed:', msg);
     //   this.processedImageUrl = msg.imageUrl; // update frontend
     // });
-    this.websocketService.subscribe('/topic/notifications', (message) => {
+    this.sessionId = crypto.randomUUID();
+    this.websocketService.subscribe(`/topic/session/${this.sessionId}`, (message) => {
       this.notification = message;
       console.log('New notification:', message);
+
+      if (message && message.imageUrl) {
+        this.depthMapUrl = message.imageUrl;
+        this.processingComplete = true;
+        this.spinner.hide()
+      }
     });
     this.websocketService.connectionStatus$.subscribe((isConnected) => {
       console.log('WebSocket connected:', isConnected);
@@ -87,13 +96,14 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
     }
 
     this.spinner.show();
-    this.uploadService.uploadImage(this.selectedFile).subscribe(
+    this.uploadService.uploadImage(this.selectedFile, this.sessionId).subscribe(
       (event: any) => {
         if (event.type === 1 && event.loaded && event.total) {
           this.uploadProgress = Math.round(100 * event.loaded / event.total);
         } else if (event.body) {
           this.imageId = event.body.imageId;
           //this.pollForDepthMap();
+
         }
       },
       (error) => {
@@ -104,34 +114,6 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
     );
   }
 
-  pollForDepthMap(): void {
-    if (!this.imageId) return;
-
-    const interval = setInterval(() => {
-      this.uploadService.getDepthMap(this.imageId!).subscribe(
-        (response) => {
-          if (response.status === 'complete') {
-            clearInterval(interval);
-            this.depthMapUrl = response.depthMapUrl;
-            this.processingComplete = true;
-            this.spinner.hide();
-            this.toastr.success('Depth map generated successfully');
-          } else if (response.status === 'processing') {
-            // Still processing
-          } else if (response.status === 'error') {
-            clearInterval(interval);
-            this.spinner.hide();
-            this.toastr.error('Error processing image');
-          }
-        },
-        (error) => {
-          clearInterval(interval);
-          this.spinner.hide();
-          this.toastr.error('Error checking status');
-        }
-      );
-    }, 2000);
-  }
 
   resetState(): void {
     this.uploadProgress = null;
@@ -143,11 +125,12 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
   downloadDepthMap(): void {
     if (!this.depthMapUrl) return;
 
-    const link = document.createElement('a');
-    link.href = this.depthMapUrl;
-    link.download = `depth-map-${this.imageId}.png`;
-    document.body.appendChild(link);
+    const link = this.renderer.createElement('a');
+    this.renderer.setAttribute(link, 'href', this.depthMapUrl);
+    this.renderer.setAttribute(link, 'download', `depth-map-${this.imageId}.png`);
+    this.renderer.appendChild(document.body, link);
     link.click();
-    document.body.removeChild(link);
+    this.renderer.removeChild(document.body, link);
   }
+
 }

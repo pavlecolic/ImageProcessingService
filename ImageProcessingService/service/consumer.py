@@ -58,7 +58,7 @@ logging.basicConfig(
 logging.info("Application started")
 
 
-def decode_and_save_image(image, file_id):
+def decode_and_save_image(image, file_id, session_id):
     image_name = f'{file_id}_depth.png'
     save_path = f'depth-images/{image_name}'
     depth_map = process_image(image)
@@ -67,6 +67,7 @@ def decode_and_save_image(image, file_id):
     send_notification_to_service(
         title="Image Processed",
         content="Your image has been successfully processed!",
+        session_id=session_id,
         image_url=f"http://localhost:9010/api/storage/{image_name}"
     )
     print("SAVING")
@@ -89,11 +90,12 @@ def consume_images():
         image_path = data['path']
         file_id = data['id']
         filename = data['filename']
+        session_id = data['sessionId']
         
         image = cv2.imread(image_path)
 
         if image is None:
             logging.info(f'Could not read image: {image_path}')
         image = Image.open(image_path)
-        save_path = decode_and_save_image(image, file_id)
+        save_path = decode_and_save_image(image, file_id, session_id)
         logging.info(f"SAVING IMAGE {save_path}")

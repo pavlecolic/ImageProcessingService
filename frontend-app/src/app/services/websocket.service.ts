@@ -18,6 +18,7 @@ export class WebsocketService implements OnDestroy {
     this.initializeWebSocketConnection();
   }
 
+
   private initializeWebSocketConnection() {
     this.stompClient = new Client({
       webSocketFactory: () => new SockJS("http://localhost:9000/ws"),
@@ -48,20 +49,6 @@ export class WebsocketService implements OnDestroy {
   }
 
   subscribe(topic: string, callback: (message: any) => void) {
-    // if(!this.stompClient.connected) {
-    //   console.error('[WebSocket] Not connected');
-    //   return;
-    // }
-    //
-    // const subscription = this.stompClient.subscribe(topic, (message) => {
-    //   try {
-    //     const parsedMessage = JSON.parse(message.body);
-    //     console.log(parsedMessage);
-    //     callback(parsedMessage);
-    //   } catch(error) {
-    //     console.error('[WebSocket] Failed to parse message: ', error);
-    //   }
-    // });
     this.stompClient.onConnect = () => {
       this.stompClient.subscribe(topic, (message: Message) => {
         callback(JSON.parse(message.body));
@@ -73,16 +60,6 @@ export class WebsocketService implements OnDestroy {
     this.disconnect();
   }
 
-  // subscribeToImageNotifications(onMessage: (msg: any) => void) {
-  //   this.stompClient.onConnect = () => {
-  //     console.log("CONNECTED!")
-  //     this.stompClient.subscribe('/topic/notifications', message => {
-  //       console.log("Received!")
-  //       const body = JSON.parse(message.body);
-  //       onMessage(body);
-  //     });
-  //   };
-  // }
 
   disconnect() {
     if (this.stompClient?.active) {

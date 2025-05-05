@@ -31,7 +31,7 @@ public class UploadController {
     }
 
     @PostMapping
-    public ResponseEntity<?> uploadImage(@RequestParam("image") MultipartFile file) throws IOException {
+    public ResponseEntity<?> uploadImage(@RequestParam("image") MultipartFile file, @RequestParam("sessionId") String sessionId) throws IOException {
         if (file.isEmpty()) {
             return ResponseEntity.badRequest().body("File is empty");
         }
@@ -53,7 +53,8 @@ public class UploadController {
         return ResponseEntity.ok(Map.of(
                 "message", "Image uploaded and queued",
                 "id", fileId,
-                "status", "queued"
+                "status", "queued",
+                "sessionId", sessionId
         ));
     }
 }
