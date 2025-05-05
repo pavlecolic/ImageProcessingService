@@ -35,7 +35,7 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
   processingComplete = false;
   imageId: string | null = null;
 
-  sessionId: string | null = null;
+  sessionId: string = crypto.randomUUID();
 
   notification: any;
 
@@ -53,7 +53,6 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
     //   console.log('Image processed:', msg);
     //   this.processedImageUrl = msg.imageUrl; // update frontend
     // });
-    this.sessionId = crypto.randomUUID();
     this.websocketService.subscribe(`/topic/session/${this.sessionId}`, (message) => {
       this.notification = message;
       console.log('New notification:', message);
@@ -113,7 +112,6 @@ export class ImageUploadComponent implements OnInit, OnDestroy {
       }
     );
   }
-
 
   resetState(): void {
     this.uploadProgress = null;

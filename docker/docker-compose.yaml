@@ -1,19 +1,5 @@
 
 services:
-
-  # nginx-proxy:
-  #   image: nginx:latest
-  #   ports:
-  #     - "80:80"
-  #   volumes:
-  #     - ./nginx/nginx.conf:/etc/nginx/nginx.conf
-  #     - ./nginx/conf.d:/etc/nginx/conf.d
-  #   depends_on:
-  #     - frontend
-  #     - notification-service
-  #   networks:
-  #     - backend
-
   zookeeper:
     image: confluentinc/cp-zookeeper:latest
     environment:
@@ -21,7 +7,6 @@ services:
       ZOOKEEPER_TICK_TIME: 2000
     networks:
       - backend
-
   kafka:
     image: confluentinc/cp-kafka:latest
     depends_on:
@@ -39,7 +24,6 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
     networks:
       - backend
-
 
   kafka-ui:
     image: provectuslabs/kafka-ui:latest
@@ -92,6 +76,10 @@ services:
      - "5000:5000"
     # expose:
     #  - "5000"
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      KAFKA_TOPIC: image_topic
+      KAFKA_GROUP_ID: image_processor
     volumes:
       - shared-data:/app/uploads
       - logs:/app/logs

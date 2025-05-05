@@ -17,5 +17,6 @@ dependencies:
   - torchvision
   - pika
   - flask
-
+  - kafka-python
+  - opencv
 # conda env create -f environment.yml 

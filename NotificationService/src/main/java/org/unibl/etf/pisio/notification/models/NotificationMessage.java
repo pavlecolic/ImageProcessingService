@@ -4,5 +4,5 @@ public class NotificationMessage {
     public String title;
     public String content;
     public String imageUrl;
-    public String username;
+    public String sessionId;
 }

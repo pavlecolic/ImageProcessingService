@@ -47,14 +47,13 @@ public class UploadController {
         data.put("filename", filename);
             // TODO: add shared volume, bind mount... change to relative path.toString()
         data.put("path", path.toString());
-
+        data.put("sessionId", sessionId);
         kafkaTemplate.send(TOPIC, new ObjectMapper().writeValueAsString(data));
 
         return ResponseEntity.ok(Map.of(
                 "message", "Image uploaded and queued",
                 "id", fileId,
-                "status", "queued",
-                "sessionId", sessionId
+                "status", "queued"
         ));
     }
 }

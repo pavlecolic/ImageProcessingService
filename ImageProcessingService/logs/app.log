@@ -282,3 +282,83 @@ c', partition=0)} for group image_processor
 2025-04-29 21:39:16,977 [INFO] Successfully joined group image_processor with generation 3
 2025-04-29 21:39:16,978 [INFO] Updated partition assignment: [TopicPartition(topic='image_topic', partition=0)]
 2025-04-29 21:39:16,978 [INFO] Setting newly assigned partitions {TopicPartition(topic='image_topic', partition=0)} for group image_processor
+2025-05-05 11:22:24,047 [INFO] Application started
+2025-05-05 11:22:24,151 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2025-05-05 11:22:24,151 [INFO] [33mPress CTRL+C to quit[0m
+2025-05-05 11:22:24,152 [INFO]  * Restarting with stat
+2025-05-05 11:22:26,793 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:26,793 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:26,793 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:26,795 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:29,518 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:29,518 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:29,518 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:29,518 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:32,343 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:32,344 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:32,344 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:32,346 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:35,088 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:35,088 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:35,088 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:35,089 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:37,908 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:37,909 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:37,910 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:37,911 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:39,784 [INFO] Application started
+2025-05-05 11:22:39,864 [WARNING]  * Debugger is active!
+2025-05-05 11:22:39,885 [INFO]  * Debugger PIN: 216-866-038
+2025-05-05 11:22:40,626 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:40,626 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:40,626 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:40,626 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:42,520 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:42,521 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:42,522 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:42,523 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:43,433 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:43,433 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:43,433 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:43,433 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:45,240 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:45,240 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:45,241 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:45,241 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:47,000 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:47,001 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:47,003 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:47,003 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:48,060 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:48,060 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:48,061 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:48,062 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:50,770 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:50,770 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:50,770 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:50,771 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:52,852 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:52,853 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:52,854 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:52,854 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:53,599 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:53,599 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:53,599 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:53,600 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:56,297 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:56,297 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:56,297 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:56,298 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:22:59,116 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:22:59,116 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:22:59,118 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:22:59,118 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:23:02,784 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:23:02,784 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:23:02,784 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:23:02,784 [WARNING] Node 1 connection failed -- refreshing metadata
+2025-05-05 11:23:04,129 [WARNING] DNS lookup failed for kafka:9092, exception was [Errno 11001] getaddrinfo failed. Is your advertised.listeners (called advertised.host.name before Kafka 9) correct and resolvable?
+2025-05-05 11:23:04,129 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: DNS lookup failed for kafka:9092 (AddressFamily.AF_UNSPEC)
+2025-05-05 11:23:04,130 [ERROR] <BrokerConnection client_id=kafka-python-2.1.5, node_id=1 host=kafka:9092 <connecting> [unspecified None]>: Closing connection. KafkaConnectionError: DNS failure
+2025-05-05 11:23:04,130 [WARNING] Node 1 connection failed -- refreshing metadata

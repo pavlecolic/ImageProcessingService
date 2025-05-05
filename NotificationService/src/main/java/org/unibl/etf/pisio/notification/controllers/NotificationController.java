@@ -18,7 +18,7 @@ public class NotificationController {
     @PostMapping
     public ResponseEntity<String> sendNotification(@RequestBody NotificationMessage message) {
         System.out.println("Testing, sending notification: " + message.title + " " + message.content  + " " + message.imageUrl);
-        messagingTemplate.convertAndSend("/topic/notifications", message);
+        messagingTemplate.convertAndSend("/topic/session/" + message.sessionId, message);
         return ResponseEntity.ok("Notification sent: " + message);
     }
 
