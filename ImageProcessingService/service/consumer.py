@@ -3,38 +3,17 @@ import base64
 import cv2
 import numpy as np
 import os
-from PIL import Image
+import logging
 import torchvision.utils as vutils
 import json
+
+from PIL import Image
+
 from service.notify import send_notification_to_service
-from service.processor import model, process_image
+from service.processor import process_image
+from conf.kafka_config import KAFKA_SERVER, TOPIC, GROUP_ID
+from conf.service_config import STORAGE_SERVICE_URL
 
-# consumer = KafkaConsumer(
-#     'image-topic',
-#     bootstrap_servers='localhost:9092',
-#     auto_offset_reset='earliest',
-#     enable_auto_commit=True,
-#     group_id='depth-group',
-#     #value_deserializer=lambda x: x.decode('utf-8')
-#     value_deserializer=lambda x: x
-# )
-
-# consumer = KafkaConsumer(
-#     'image-topic',
-#     bootstrap_servers='localhost:9092',
-#     value_deserializer=lambda v: v 
-# )
-KAFKA_SERVER = os.getenv('KAFKA_BOOTSTRAP_SERVERS', 'localhost:9092')
-TOPIC = os.getenv('KAFKA_TOPIC', 'image_topic')
-GROUP_ID = os.getenv('KAFKA_GROUP_ID', 'image_processor')
-
-# consumer = KafkaConsumer(
-#     'image_topic',
-#     bootstrap_servers='localhost:9092',
-#     auto_offset_reset='earliest',
-#     group_id='image_processor',
-#     value_deserializer=lambda x: json.loads(x.decode('utf-8'))
-# )
 
 consumer = KafkaConsumer(
         TOPIC,
@@ -44,8 +23,6 @@ consumer = KafkaConsumer(
         value_deserializer=lambda x: json.loads(x.decode('utf-8'))
 )
 
-import logging
-import os
 
 os.makedirs("logs", exist_ok=True)
 logging.basicConfig(
@@ -56,7 +33,6 @@ logging.basicConfig(
 )
 
 logging.info("Application started")
-
 
 def decode_and_save_image(image, file_id, session_id):
     image_name = f'{file_id}_depth.png'
@@ -69,7 +45,7 @@ def decode_and_save_image(image, file_id, session_id):
             title="Image Processed",
             content="Your image has been successfully processed!",
             session_id=session_id,
-            image_url=f"http://localhost:9010/api/storage/{image_name}"
+            image_url=f"{STORAGE_SERVICE_URL}/{image_name}"
         )
         print("SAVING")
     except Exception as e:

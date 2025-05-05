@@ -1,5 +1,6 @@
 import requests
 import logging
+from conf.service_config import NOTIFY_SERVICE_URL
 
 def send_notification_to_service(title, content, session_id, image_url=None):
     notification_payload = {
@@ -11,7 +12,7 @@ def send_notification_to_service(title, content, session_id, image_url=None):
 
     try:
         response = requests.post(
-            "http://notification-service:9000/api/notify",
+            NOTIFY_SERVICE_URL,
             json=notification_payload
         )
         response.raise_for_status()
