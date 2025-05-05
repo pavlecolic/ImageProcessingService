@@ -15,9 +15,6 @@ from conf.kafka_config import KAFKA_SERVER, TOPIC, GROUP_ID
 from conf.service_config import STORAGE_SERVICE_URL
 
 
-
-
-
 os.makedirs("logs", exist_ok=True)
 logging.basicConfig(
     filename='logs/app.log',
@@ -48,7 +45,6 @@ def decode_and_save_image(image, file_id, session_id):
 
 
 from queue import Queue
-
 message_queue = Queue()
 
 def consume_messages():
@@ -64,22 +60,6 @@ def consume_messages():
     for message in consumer:
         logging.info(f"Consumed message: {message.value}")
         message_queue.put(message.value)
-        # data = message.value
-        # image_path = data['path']
-        # file_id = data['id']
-        # session_id = data['sessionId']
-        # try: 
-        #     image = cv2.imread(image_path)
-
-        #     if image is None:
-        #         logging.info(f'Could not read image: {image_path}')
-        #     image = Image.open(image_path)
-        #     save_path = decode_and_save_image(image, file_id, session_id)
-        #     logging.info(f"SAVING IMAGE {save_path}")
-        # except Exception as e:
-        #     logging.exception(f"❌ Failed to handle image {file_id}: {e}")
-
-
 
 from service.consumer import logging
 import threading
@@ -91,7 +71,6 @@ import time
 def process_image_message():
     while True:
         try:
-            # Block until a new message is received from the queue
             data = message_queue.get()
             
             if data:
