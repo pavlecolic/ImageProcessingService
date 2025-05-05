@@ -1,6 +1,6 @@
 from flask import Flask, request
 from threading import Thread
-from service.consumer import consume_images
+from service.consumer import consume_messages
 
 
 app = Flask(__name__)
@@ -11,6 +11,6 @@ def home():
 
 
 if __name__ == '__main__':
-    Thread(target=consume_images, daemon=True).start()
+    Thread(target=consume_messages, daemon=True).start()
     print("APP IS RUNNING")
     app.run(debug=True, port=5000)

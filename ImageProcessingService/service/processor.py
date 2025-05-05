@@ -83,3 +83,4 @@ def process_image(image):
     output_resized = cv2.resize(output_np, (640, 480), interpolation=cv2.INTER_LINEAR)
     output_colored = apply_colormap(output_resized)
     return output_colored
+
